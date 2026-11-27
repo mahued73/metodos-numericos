@@ -1,6 +1,6 @@
 # RK4 vectorial para un circuito RLC
 
-En la práctica 6.3 de Métodos Numéricos calculamos cómo cambian la carga y la corriente en un circuito RLC. El programa en Java aplica 25 pasos de Runge-Kutta de cuarto orden y muestra también el punto inicial. En el [reporte en PDF](Reporte-RK4-Circuito-RLC.pdf) explicamos cómo obtuvimos el sistema de ecuaciones y comparamos los resultados con la solución exacta en las tablas y la gráfica.
+En la práctica 6.3 de Métodos Numéricos calculamos cómo cambian la carga y la corriente en un circuito RLC. El programa en Java aplica 25 pasos de Runge-Kutta de cuarto orden y muestra también el punto inicial. En el [reporte en PDF](Reporte-RK4-Circuito-RLC.pdf) explicamos cómo obtuvimos el sistema de ecuaciones y comparamos los resultados con la solución exacta en las tablas y la gráfica. También incluimos las capturas de las tres ejecuciones en Visual Studio Code.
 
 ## Clonar, compilar y ejecutar
 
