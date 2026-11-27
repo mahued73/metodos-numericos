@@ -1,25 +1,118 @@
 # RK4 vectorial para un circuito RLC
 
-En la práctica 6.3 de Métodos Numéricos calculamos cómo cambian la carga y la corriente en un circuito RLC. El programa en Java aplica 25 pasos de Runge-Kutta de cuarto orden y muestra también el punto inicial. En el [reporte en PDF](Reporte-RK4-Circuito-RLC.pdf) explicamos cómo obtuvimos el sistema de ecuaciones y comparamos los resultados con la solución exacta en las tablas y la gráfica. También incluimos las capturas de las tres ejecuciones en Visual Studio Code.
+Actividad del tema 6.3 de Métodos Numéricos, Instituto Tecnológico Superior de Xalapa. Calculamos cómo cambian la carga y la corriente de un circuito RLC en su respuesta libre mediante Runge-Kutta de cuarto orden en Java.
 
-## Clonar, compilar y ejecutar
+## Reporte en PDF
 
-Si ya tienes instalado el JDK, abre una terminal. Los primeros comandos descargan el repositorio y te llevan a la carpeta de la práctica. Después compilas el programa y lo corres con los tres tamaños de paso:
+**[Abrir el reporte completo en PDF](Reporte-RK4-Circuito-RLC.pdf)**
+
+El reporte de diez páginas incluye el marco teórico, la deducción del sistema de primer orden, un paso resuelto a mano, las tres tablas completas, la gráfica comparativa y las conclusiones. En las páginas 8 a 10 están las capturas reales de las ejecuciones en Visual Studio Code con los tres tamaños de paso.
+
+**Entrega del 29 de noviembre de 2026.** Docente Víctor Hugo Vásquez Herrera.
+
+## Integrantes
+
+- Mauricio Ahued Cortés
+- Fátima Itzel Martínez Salamanca
+- Aretzy Esmeralda Morales Merino
+
+## Archivos de la práctica
+
+```text
+rk4-circuito-rlc/
+├── README.md
+├── RK4CircuitoRLC.java
+└── Reporte-RK4-Circuito-RLC.pdf
+```
+
+- [Código fuente Java](RK4CircuitoRLC.java), con el cálculo del sistema, las cuatro pendientes y la actualización de carga y corriente.
+- [Reporte en PDF](Reporte-RK4-Circuito-RLC.pdf), con el desarrollo, los resultados y las evidencias.
+
+## Problema que resolvemos
+
+El circuito tiene inductancia de 1 H, resistencia de 0.4 Ω y capacitancia de 1 F. Su carga cumple la ecuación `q'' + 0.4q' + q = 0`, con `q(0) = 1 C` y corriente inicial `q'(0) = 0 A`.
+
+Al definir `y1 = q` y `y2 = q'`, obtenemos el sistema:
+
+```text
+y1' = y2
+y2' = -0.4y2 - y1
+Y(0) = (1, 0)
+```
+
+Comparamos la carga calculada en Java con la solución exacta:
+
+```text
+omega = sqrt(0.96)
+q_exact(t) = exp(-0.2t) * [cos(omega*t) + (0.2/omega) * sin(omega*t)]
+error_abs = abs(q_exact(t) - y1(t))
+```
+
+## Clonar y compilar
+
+Necesitas Git y un JDK con los comandos `java` y `javac` disponibles en la terminal. La compilación y las corridas se comprobaron con OpenJDK 21. El programa usa las clases estándar de Java.
 
 ```sh
 git clone https://github.com/mahued73/metodos-numericos.git
 cd metodos-numericos/rk4-circuito-rlc
 javac -encoding UTF-8 RK4CircuitoRLC.java
+```
+
+## Ejecutar las tres corridas
+
+Desde la misma carpeta, ejecuta:
+
+```sh
 java RK4CircuitoRLC 0.20
 java RK4CircuitoRLC 0.10
 java RK4CircuitoRLC 0.05
 ```
 
-También puedes usar la terminal integrada de Visual Studio Code. Si corres el programa sin indicar el paso, usa 0.20 s.
+Si ejecutas `java RK4CircuitoRLC` sin argumento, el programa usa `h = 0.20 s`. Para elegir otro paso, escribe un número positivo con punto decimal.
 
-## Salida de la corrida con h = 0.20 s
+En cada corrida se calculan 25 pasos además del punto inicial. Esto produce 26 filas de datos. Al mantener fijo el número de pasos, el tiempo final cambia con `h`.
 
-La fila 0 muestra las condiciones iniciales. En cada fila siguiente, `n` es la iteración y `t` es el tiempo en segundos. `y1` es la carga calculada en coulombs y `y2` es la corriente en amperes. Las dos últimas columnas muestran la carga exacta y cuánto difiere de la calculada, sin importar el signo de la diferencia.
+| Paso h (s) | Pasos | Filas de datos | Tiempo final (s) | Carga numérica final (C) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.20 | 25 | 26 | 5.00 | -0.00556193916178 |
+| 0.10 | 25 | 26 | 2.50 | -0.38796273676239 |
+| 0.05 | 25 | 26 | 1.25 | 0.41370643696296 |
+
+## Ejecutar en Visual Studio Code
+
+1. Abre la carpeta `rk4-circuito-rlc` en Visual Studio Code.
+2. Abre una terminal integrada desde el menú **Terminal → Nueva terminal**.
+3. Comprueba que `java -version` y `javac -version` respondan.
+4. Ejecuta el comando de compilación y los tres comandos de ejecución indicados arriba.
+
+La salida aparece en esa terminal. Las capturas del reporte muestran las corridas con `h = 0.20`, `0.10` y `0.05 s`.
+
+## Cómo leer la salida
+
+El programa imprime los resultados en CSV. La fila `n = 0` contiene la condición inicial y la fila `n = 25` corresponde al último paso.
+
+| Columna | Significado |
+| --- | --- |
+| `n` | Número de iteración |
+| `t` | Tiempo en segundos |
+| `y1` | Carga calculada por RK4, en coulombs |
+| `y2` | Corriente calculada por RK4, en amperes |
+| `q_exact` | Carga obtenida con la solución analítica, en coulombs |
+| `error_abs` | Diferencia absoluta entre la carga exacta y la numérica, en coulombs |
+
+## Comparación al mismo tiempo
+
+Para comparar los tres pasos usamos `t = 1 s`, que pertenece a las tres mallas. La carga exacta en ese instante es `0.59496623263789 C`.
+
+| Paso h (s) | Iteración | Carga RK4 (C) | Error absoluto (C) |
+| ---: | ---: | ---: | ---: |
+| 0.20 | 5 | 0.59497773271304 | 1.1500075e-05 |
+| 0.10 | 10 | 0.59496693439301 | 7.0175512e-07 |
+| 0.05 | 20 | 0.59496627586303 | 4.3225145e-08 |
+
+Al reducir el paso a la mitad, el error en ese instante disminuye aproximadamente 16 veces, en concordancia con el cuarto orden de RK4. Las tablas y la gráfica completas están en el [reporte en PDF](Reporte-RK4-Circuito-RLC.pdf).
+
+## Salida completa con h igual a 0.20 s
 
 ```csv
 n,t,y1,y2,q_exact,error_abs
